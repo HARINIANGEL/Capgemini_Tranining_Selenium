@@ -1,0 +1,18 @@
+package Demo;
+
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+public class ReadingDataFromdataProvider {
+	@DataProvider(name = "SampleData")
+	Object[][] getData() {
+		return new Object[][] { { "Browser", "Chrome" }, { "username", "Admin" }, { "password", "admin123" }, };
+
+	}
+
+	@Test(dataProvider = "SampleData")
+	public void readingFromDataProvider(String Key, String Value) {
+		System.out.println("My Key is :" + Key + "========>>My Value is:" + Value);
+	}
+
+}

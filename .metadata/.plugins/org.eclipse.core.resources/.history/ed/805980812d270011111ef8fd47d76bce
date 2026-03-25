@@ -1,0 +1,98 @@
+package com.orangehrm.seleniumuiframework.generic_utility;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.Properties;
+
+import org.junit.runners.Parameterized.Parameters;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.Reporter;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.BeforeTest;
+
+import com.orangehrm.seleniumuiframework.object_repository.LoginPage;
+
+public class BaseClass {
+	public WebDriver driver;
+	FileInputStream fis;
+	Properties prop;
+	FileUtility fiu;
+	WebDriverUtility wdu = new WebDriverUtility(driver);
+	String Browser;
+	LoginPage lp = new LoginPage(driver);
+
+	@BeforeSuite
+	public void beforesuite() {
+		Reporter.log("--Executing before suite method--", true);
+	}
+
+	@BeforeTest
+	public void beforeTest() {
+		Reporter.log("--Executing before Test method--", true);
+	}
+	
+	@Parameters("BROWSER")
+
+
+	@BeforeClass(groups = { "Regression", "smoke" })
+
+	public void beforeClass() throws IOException {
+		Reporter.log("--Executing before class method--", true);
+		Browser = fiu.getPropertyKeyvalue("browser");
+
+		// String Browser =prop.getProperty("browser");
+		if (Browser.contains("chrome")) {
+			driver = new ChromeDriver();
+		} else if (Browser.contains("firefox")) {
+			driver = new FirefoxDriver();
+		} else if (Browser.contains("edge")) {
+			driver = new EdgeDriver();
+		}
+		wdu.configMaximizedBrowser();
+		wdu.waitForElementsToLoad(30);
+
+	}
+
+	@BeforeMethod
+	public void beforeMethod() throws IOException {
+		Reporter.log("--Executing before Method --", true);
+		String uRL = prop.getProperty("url");
+		// String browser=prop.getProperty("browser");
+		String validUserName = fiu.getPropertyKeyvalue("username");
+		String validPassword = fiu.getPropertyKeyvalue("password");
+
+		wdu.navigateToApplication(uRL);
+		lp.login(validUserName, validPassword);
+
+	}
+
+	@AfterMethod
+	public void aftermethod() {
+		Reporter.log("--Executing After Method--", true);
+		driver.findElement(By.cssSelector("[class='oxd-userdropdown-name']")).click();
+		driver.findElement(By.xpath("//a[.='Logout']")).click();
+	}
+
+	@AfterClass
+	public void afterClass() {
+		Reporter.log("--Executing After Class Method--", true);
+		driver.quit();
+
+	}
+
+	@AfterSuite
+	public void aftersuite() {
+		Reporter.log("--executing after suite--", true);
+	}
+
+}

@@ -1,0 +1,22 @@
+package Naviation;
+
+import java.net.URI;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class navigateToURL {
+public static void main(String[] args) {
+	
+	WebDriver driver=new ChromeDriver();
+	driver.manage().window().maximize();
+	driver.get("https://www.amazon.in/");
+	Thread.sleep(2000);
+	//Navigate to Flipkart 
+	URI url1=new URL("https://www.filpkart.com/");
+	driver.navigate().to(url1);
+	Thread.sleep(2000);
+	driver.navigate().to(new URL("https://ubereats.com"));
+	
+}
+}

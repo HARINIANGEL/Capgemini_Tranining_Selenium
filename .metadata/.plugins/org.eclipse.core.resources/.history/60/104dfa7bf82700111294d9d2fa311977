@@ -1,0 +1,21 @@
+package ActionOnDisabledElements;
+
+import org.openqa.selenium.JavascriptExecutor;
+
+public class ClickingOnDiabledElements {
+
+		public static void main(String[] args) {
+			// TODO Auto-generated method stub
+			WebDriver driver=new ChromeDriver();
+			driver.manage().window().maximize();
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+			driver.get("https://www.shoppersstack.com/products_page/34");
+			WebElement ele=driver.findElement(By.xpath("//button[@type='submit']"));
+			JavascriptExecutor js=(JavascriptExecutor) driver;
+			js.executeScript("arguments[0].click()", ele);
+
+		}
+
+	}
+
+}

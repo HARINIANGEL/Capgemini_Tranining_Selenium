@@ -1,0 +1,25 @@
+package com.orangehrm.seleniumuiframework.pimmodule;
+
+import org.testng.annotations.Test;
+
+import com.orangehrm.seleniumuiframework.generic_utility.BaseClass;
+import com.orangehrm.seleniumuiframework.object_repository.DashBoardPage;
+import com.orangehrm.seleniumuiframework.object_repository.PimPage;
+import com.orangehrm.seleniumuiframework.object_repository.TerminationPage;
+
+public class TerminationTest extends BaseClass {
+	@Test
+	public void addTerminationTest()
+	{
+		DashBoardPage dp=new DashBoardPage(driver);
+		PimPage pim=new PimPage(driver);
+		TerminationPage tp=new TerminationPage(driver);
+		
+		dp.clickPimLink();
+		pim.clickConfigurationDropDown();
+		pim.clickTerminationReasonsLink();
+		tp.clickAddButton();
+		tp.addReason("Retirementtt");
+	}
+
+}
