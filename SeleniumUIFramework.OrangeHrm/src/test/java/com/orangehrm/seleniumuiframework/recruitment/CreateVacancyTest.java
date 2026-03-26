@@ -13,6 +13,7 @@ import org.testng.asserts.SoftAssert;
 import com.orangehrm.seleniumuiframework.generic_utility.ActionHelper;
 import com.orangehrm.seleniumuiframework.generic_utility.BaseClass;
 import com.orangehrm.seleniumuiframework.generic_utility.ExcelUtility;
+import com.orangehrm.seleniumuiframework.generic_utility.JavaUtility;
 import com.orangehrm.seleniumuiframework.object_repository.AddVacancypage;
 import com.orangehrm.seleniumuiframework.object_repository.RecruitementPage;
 import com.orangehrm.seleniumuiframework.object_repository.VacanciesPage;
@@ -26,6 +27,8 @@ public class CreateVacancyTest extends BaseClass {
 		VacanciesPage vp = new VacanciesPage(driver);
 		AddVacancypage addvp = new AddVacancypage(driver);
 		ActionHelper ah = new ActionHelper(driver);
+		JavaUtility ju=new JavaUtility();
+		String random=ju.getRandomValue();
 		SoftAssert sa=new SoftAssert();
 
 		dsp.clickRecruitmentLink();
@@ -35,7 +38,7 @@ public class CreateVacancyTest extends BaseClass {
 		eu.loadExcelFile(
 				"./src/test/resources/OrangeHRM_TestScriptData/OrangeHrm_Recruitement_vacancy_testScript/VacancyAndData.xlsx",
 				"addvacancy");
-		addvp.setVacancyNameTextField(eu.getDataFromSingleCell(1, 1));
+		addvp.setVacancyNameTextField(eu.getDataFromSingleCell(1, 1)+random);
 		ah.navigateDropDown(addvp.getJobTitle(), 2, 4);
 		// addvp.setDescriptionTextField("vacant job");
 		addvp.setDescriptionTextField(eu.getDataFromSingleCell(1, 2));

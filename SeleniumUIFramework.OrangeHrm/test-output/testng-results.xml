@@ -14,6 +14,9 @@
       <![CDATA[---Nqavigating to an Application ANd loggingIn --]]>
     </line>
     <line>
+      <![CDATA[Test case status: fail]]>
+    </line>
+    <line>
       <![CDATA[--Executing After Method--]]>
     </line>
     <line>
@@ -26,65 +29,68 @@
       <![CDATA[--executing after suite--]]>
     </line>
   </reporter-output>
-  <suite started-at="2026-03-24T14:42:41 IST" name="Default suite" finished-at="2026-03-24T14:44:19 IST" duration-ms="97201">
+  <suite started-at="2026-03-26T08:39:31 IST" name="Default suite" finished-at="2026-03-26T08:40:19 IST" duration-ms="47829">
     <groups>
     </groups>
-    <test started-at="2026-03-24T14:42:41 IST" name="Default test" finished-at="2026-03-24T14:44:19 IST" duration-ms="97201">
+    <test started-at="2026-03-26T08:39:31 IST" name="Default test" finished-at="2026-03-26T08:40:19 IST" duration-ms="47829">
       <class name="com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest">
-        <test-method is-config="true" signature="configBeforeSuite()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:42:41 IST" name="configBeforeSuite" finished-at="2026-03-24T14:42:41 IST" duration-ms="21" status="PASS">
+        <test-method is-config="true" signature="configBeforeSuite()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:31 IST" name="configBeforeSuite" finished-at="2026-03-26T08:39:31 IST" duration-ms="17" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[--Executing before suite method--]]>
             </line>
           </reporter-output>
         </test-method> <!-- configBeforeSuite -->
-        <test-method is-config="true" signature="configBeforeTest()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:42:41 IST" name="configBeforeTest" finished-at="2026-03-24T14:42:41 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="configBeforeTest()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:31 IST" name="configBeforeTest" finished-at="2026-03-26T08:39:31 IST" duration-ms="2" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[--Executing before Test method--]]>
             </line>
           </reporter-output>
         </test-method> <!-- configBeforeTest -->
-        <test-method is-config="true" signature="beforeClass()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:42:41 IST" name="beforeClass" finished-at="2026-03-24T14:42:47 IST" duration-ms="5682" status="PASS">
+        <test-method is-config="true" signature="beforeClass()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:31 IST" name="beforeClass" finished-at="2026-03-26T08:39:33 IST" duration-ms="1817" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[--Launching the Browser--]]>
             </line>
           </reporter-output>
         </test-method> <!-- beforeClass -->
-        <test-method is-config="true" signature="configBeforeMethod()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:42:47 IST" name="configBeforeMethod" finished-at="2026-03-24T14:43:03 IST" duration-ms="15414" status="PASS">
+        <test-method is-config="true" signature="configBeforeMethod()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:33 IST" name="configBeforeMethod" finished-at="2026-03-26T08:39:49 IST" duration-ms="16232" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[---Nqavigating to an Application ANd loggingIn --]]>
             </line>
           </reporter-output>
         </test-method> <!-- configBeforeMethod -->
-        <test-method signature="addVacancy()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:43:03 IST" name="addVacancy" finished-at="2026-03-24T14:44:09 IST" duration-ms="66484" status="PASS">
+        <test-method signature="addVacancy()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:49 IST" name="addVacancy" finished-at="2026-03-26T08:40:16 IST" duration-ms="26668" status="PASS">
           <reporter-output>
+            <line>
+              <![CDATA[Test case status: fail]]>
+            </line>
           </reporter-output>
         </test-method> <!-- addVacancy -->
-        <test-method is-config="true" signature="configAftermethod()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:44:09 IST" name="configAftermethod" finished-at="2026-03-24T14:44:17 IST" duration-ms="7970" status="PASS">
+        <test-method is-config="true" signature="configAftermethod()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:16 IST" name="configAftermethod" finished-at="2026-03-26T08:40:19 IST" duration-ms="2603" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[--Executing After Method--]]>
             </line>
           </reporter-output>
         </test-method> <!-- configAftermethod -->
-        <test-method is-config="true" signature="configAfterClass()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:44:17 IST" name="configAfterClass" finished-at="2026-03-24T14:44:19 IST" duration-ms="1596" status="PASS">
+        <test-method is-config="true" signature="configAfterClass()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:19 IST" name="configAfterClass" finished-at="2026-03-26T08:40:19 IST" duration-ms="435" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[--Executing After Class Method--]]>
             </line>
           </reporter-output>
         </test-method> <!-- configAfterClass -->
-        <test-method is-config="true" signature="configAfterTest()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:44:19 IST" name="configAfterTest" finished-at="2026-03-24T14:44:19 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="configAfterTest()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:19 IST" name="configAfterTest" finished-at="2026-03-26T08:40:19 IST" duration-ms="2" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[--Executing After Test Method--]]>
             </line>
           </reporter-output>
         </test-method> <!-- configAfterTest -->
-        <test-method is-config="true" signature="aftersuite()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@623a8092]" started-at="2026-03-24T14:44:19 IST" name="aftersuite" finished-at="2026-03-24T14:44:19 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="aftersuite()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:20 IST" name="aftersuite" finished-at="2026-03-26T08:40:20 IST" duration-ms="1" status="PASS">
           <reporter-output>
             <line>
               <![CDATA[--executing after suite--]]>

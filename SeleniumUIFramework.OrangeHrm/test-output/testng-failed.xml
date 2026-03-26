@@ -12,8 +12,8 @@
           <include name="addVacancy"/>
           <include name="beforeClass"/>
           <include name="configBeforeTest"/>
-          <include name="configBeforeMethod"/>
           <include name="aftersuite"/>
+          <include name="configBeforeMethod"/>
         </methods>
       </class> <!-- com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest -->
     </classes>

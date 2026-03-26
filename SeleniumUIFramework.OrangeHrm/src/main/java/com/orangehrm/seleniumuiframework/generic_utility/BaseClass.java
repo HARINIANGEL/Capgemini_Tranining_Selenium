@@ -19,11 +19,13 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Parameters;
 
 import com.orangehrm.seleniumuiframework.object_repository.DashBoardPage;
 import com.orangehrm.seleniumuiframework.object_repository.LoginPage;
 
+@Listeners(com.orangehrm.seleniumuiframework.generic_utility.ListenersImplementation.class)
 public class BaseClass {
 	public WebDriver driver;
 	FileInputStream fis;
