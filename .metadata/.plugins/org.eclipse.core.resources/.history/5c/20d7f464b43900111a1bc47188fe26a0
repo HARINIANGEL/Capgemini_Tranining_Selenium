@@ -1,0 +1,94 @@
+package stepdefinition;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Flight {
+	WebDriver driver=new ChromeDriver();
+	WebDriverWait wait;
+	@Given("user is on the flight booking page")
+	public void user_is_on_the_flight_booking_page() {
+		driver.get("https://www.ixigo.com/flights");
+	   System.out.println("user is on flight booking page");
+	}
+	@When("user selects {string} trip type")
+	public void user_selects_trip_type(String string) {
+	   driver.findElement(By.xpath("//button[.='One Way']")).click();
+	}
+	@When("user enters source as {string}")
+	public void user_enters_source_as(String source) throws InterruptedException {
+		 // Step 1: Click the 'From' span to open the input
+	    WebElement from_field = driver.findElement(By.xpath("//span[text()='From']"));
+	    from_field.click();
+	    Thread.sleep(1000);
+
+	    // Step 2: Find the actual input field that appears after clicking
+	    WebElement from_input = driver.findElement(
+	        By.xpath("//label[text()='From']/..//input")
+	    );
+	    from_input.clear();
+	    from_input.sendKeys(source);
+	    Thread.sleep(4000);
+
+	    // Step 3: Navigate dropdown and select
+	    from_input.sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER);
+	    
+	    
+//		WebElement from_field = driver.findElement(By.xpath("//span[text()='From']"));
+//				from_field.click();
+//		from_field.sendKeys("Chennai");
+//		Thread.sleep(4000);
+//		from_field.sendKeys(Keys.ARROW_DOWN);
+//		from_field.sendKeys(Keys.ENTER);
+//		
+//		 WebElement fromLabel=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[text()='From']")));
+//	     fromLabel.click();
+//	     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//label[text()='From']/..//input"))).sendKeys(source, Keys.ENTER);
+//	        
+//	     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[contains(.,'"+source+"')]"))).click();
+	}
+	@When("user enters destination as {string}")
+	public void user_enters_destination_as(String Destination) throws InterruptedException {
+		 // Step 1: Click the 'From' span to open the input
+	    WebElement from_field = driver.findElement(By.xpath("//span[text()='To']"));
+	    from_field.click();
+	    Thread.sleep(1000);
+
+	    // Step 2: Find the actual input field that appears after clicking
+	    WebElement from_input = driver.findElement(
+	        By.xpath("//label[text()='To']/..//input")
+	    );
+	    from_input.clear();
+	    from_input.sendKeys(Destination);
+	    Thread.sleep(4000);
+
+	    // Step 3: Navigate dropdown and select
+	    from_input.sendKeys(Keys.ARROW_DOWN,Keys.ARROW_DOWN,Keys.ENTER);
+	   
+	}
+	@When("user selects travel date")
+	public void user_selects_travel_date() {
+	   
+	}
+	@When("user clicks on search button")
+	public void user_clicks_on_search_button() {
+	    
+	}
+	@Then("user should see available One-Way flights")
+	public void user_should_see_available_one_way_flights() {
+	    
+	}
+
+
+}
+
+

@@ -1,0 +1,93 @@
+package step_Definition;
+
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class FlightModuleTest {
+     WebDriver driver=new EdgeDriver();
+	@Given("user launches the browser")
+	public void user_launches_the_browser() {
+		 
+		 driver.manage().window().maximize();
+		 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+	}
+	@Given("load the url {string}")
+	public void load_the_url(String URL) {
+	    driver.get(URL);
+	    // wait.until(ExpectedConditions.elementToBeClickable(By.xpath("")))
+	}
+	
+ 
+	@Given("user navigates to the Flight Page")
+	public void user_navigates_to_the_flight_page() {
+
+        
+	  //  driver.findElement(By.xpath("//p[.='Flights']")).click();
+
+	}
+	@Given("user clicks the oneWay Trip")
+	public void user_clicks_the_one_way_trip() {
+		 
+		//  driver.findElement(By.xpath("//button[.='One Way']")).click();
+
+	}
+	@Given("the user enter the Source  as a {string} and")
+	public void the_user_enter_the_source_as_a_and(String source) {
+		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+	
+		driver.findElement(By.xpath("//div[@role='tablist']/following::span[text()='From']")).click();
+
+//        WebElement fromInput = wait.until(
+//                ExpectedConditions.visibilityOfElementLocated(
+//                        By.cssSelector("[class='outline-none w-full bg-transparent placeholder:text-disabled pt-3 focus:caret-selection text-primary placeholder:opacity-0 focus:placeholder:opacity-100 font-medium text-lg !pt-5']"))
+//        );
+//
+//        fromInput.sendKeys("new Delhi");
+//
+//        WebElement fromOption = wait.until(
+//                ExpectedConditions.visibilityOfElementLocated(
+//                        By.xpath("//span[.='DEL']"))
+//        );
+//        
+//
+//        fromOption.click();		
+	}
+	@Given("the user enter  a Destination as a {string}")
+	public void the_user_enter_a_destination_as_a(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user select a correct Depature Date")
+	public void the_user_select_a_correct_depature_date() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user select the traveller details")
+	public void the_user_select_the_traveller_details() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user click on Search Flights")
+	public void the_user_click_on_search_flights() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the user should see a list of the flights")
+	public void the_user_should_see_a_list_of_the_flights() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+
+}

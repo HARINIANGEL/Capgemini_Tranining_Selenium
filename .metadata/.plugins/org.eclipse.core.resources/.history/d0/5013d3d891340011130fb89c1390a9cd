@@ -1,0 +1,8 @@
+Feature:Product to cart
+Scenario:add single product
+Given load the webbrowser
+And enter the url
+When Homepage is displayed Search for "iphone"
+And click on the product "Apple iPhone 16 (Black, 128 GB)"
+When inventry page is displayed click on add to cart
+And inventry page is displayed print the price

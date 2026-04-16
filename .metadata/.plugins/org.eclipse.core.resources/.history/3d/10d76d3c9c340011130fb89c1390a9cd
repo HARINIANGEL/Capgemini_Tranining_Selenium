@@ -1,0 +1,9 @@
+Feature:add product to cart
+Scenario:add single product
+Given load the browser
+And load the url "https://www.saucedemo.com/"
+When enter username "standard_user" and password "secret_sauce"
+And click on login 
+When inventory is displayed click on product "Sauce Labs Backpack"
+And click on add-to-cart button
+Then validate the product name "Sauce Labs Backpack" in cart

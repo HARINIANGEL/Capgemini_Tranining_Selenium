@@ -1,0 +1,242 @@
+package stepdefinition;
+
+import java.time.Duration;
+import java.util.Arrays;
+import java.util.Date;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import com.networknt.schema.OutputFormat.List;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Flight {
+	WebDriver driver=new ChromeDriver();
+	WebDriverWait wait;
+	@Given("user is on the flight booking page")
+	public void user_is_on_the_flight_booking_page() {
+		driver.get("https://www.ixigo.com/flights");
+	   System.out.println("user is on flight booking page");
+	}
+	@When("user selects {string} trip type")
+	public void user_selects_trip_type(String string) {
+	   driver.findElement(By.xpath("//button[.='One Way']")).click();
+	}
+	@When("user enters source as {string}")
+	public void user_enters_source_as(String source) throws InterruptedException {
+		 // Step 1: Click the 'From' span to open the input
+	    WebElement from_field = driver.findElement(By.xpath("//span[text()='From']"));
+	    from_field.click();
+	    Thread.sleep(1000);
+
+	    // Step 2: Find the actual input field and type
+	    WebElement from_input = driver.findElement(
+	        By.xpath("//label[text()='From']/..//input")
+	    );
+	    from_input.clear();
+	    from_input.sendKeys(source);
+	    Thread.sleep(3000); // Wait for dropdown suggestions to fully load
+	    WebElement dropdown = driver.findElement(By.xpath("//span[contains(.,'" + source + "')]"));
+
+	 // Force click using JavaScript
+	 JavascriptExecutor js = (JavascriptExecutor) driver;
+	 js.executeScript("arguments[0].click();", dropdown);
+	    
+	    
+	    
+//		WebElement from_field = driver.findElement(By.xpath("//span[text()='From']"));
+//				from_field.click();
+//		from_field.sendKeys("Chennai");
+//		Thread.sleep(4000);
+//		from_field.sendKeys(Keys.ARROW_DOWN);
+//		from_field.sendKeys(Keys.ENTER);
+//		
+//		 WebElement fromLabel=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[text()='From']")));
+//	     fromLabel.click();
+//	     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//label[text()='From']/..//input"))).sendKeys(source, Keys.ENTER);
+//	        
+//	     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[contains(.,'"+source+"')]"))).click();
+	}
+	@When("user enters destination as {string}")
+	public void user_enters_destination_as(String Destination) throws InterruptedException {
+		 // Step 1: Click the 'From' span to open the input
+	    WebElement from_field = driver.findElement(By.xpath("//span[text()='To']"));
+	    from_field.click();
+	    Thread.sleep(1000);
+
+	    // Step 2: Find the actual input field and type
+	    WebElement from_input = driver.findElement(
+	        By.xpath("//label[text()='To']/..//input")
+	    );
+	    from_input.clear();
+	    from_input.sendKeys(Destination);
+	    Thread.sleep(3000); // Wait for dropdown suggestions to fully load
+	    WebElement dropdown = driver.findElement(By.xpath("//span[contains(.,'" + Destination + "')]"));
+
+	 // Force click using JavaScript
+	 JavascriptExecutor js = (JavascriptExecutor) driver;
+	 js.executeScript("arguments[0].click();", dropdown);
+	    
+	   
+	}
+	@When("user selects travel date {string}")
+	public void user_selects_travel_date(String date) throws InterruptedException {
+		
+
+
+	    // Step 1: Click the Departure date field
+	    WebElement departureField = driver.findElement(
+	        By.xpath("//p[@data-testid='departureDate']")
+	    );
+	    departureField.click();
+	    Thread.sleep(1500); // Give calendar time to render
+
+	    // Step 2: Parse date
+	    String[] parts = date.split(" ");
+	    String day   = parts[0];  // e.g., 17
+	    String month = parts[1];  // e.g., Apr
+	    String year  = parts[2];  // e.g., 2026
+
+	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+	    // Step 3: Wait for calendar to be visible first
+	    // Try multiple possible selectors for the calendar container
+	    WebElement calendar = wait.until(ExpectedConditions.visibilityOfElementLocated(
+	        By.xpath(
+	            "//*[contains(@class,'DayPicker')] | " +
+	            "//*[contains(@class,'calendar')] | " +
+	            "//*[contains(@class,'datepicker')] | " +
+	            "//*[contains(@class,'CalendarMonth')]"
+	        )
+	    ));
+
+	    // Step 4: Navigate to correct month
+	    while (true) {
+	        // Try multiple possible caption/header selectors
+	        String currentMonthYear = "";
+	        
+	        List<By> captionSelectors = Arrays.asList(
+	            By.xpath("//*[contains(@class,'DayPicker-Caption')]"),
+	            By.xpath("//*[contains(@class,'CalendarMonth_caption')]"),
+	            By.xpath("//*[contains(@class,'month-caption')]"),
+	            By.xpath("//*[contains(@class,'calendar-header')]"),
+	            By.xpath("//*[contains(@class,'rdp-caption')]"),
+	            // Generic: any element with month name visible near a nav button
+	            By.xpath("//caption | //*[@role='heading'][contains(@class,'month')]")
+	        );
+
+	        for (By selector : captionSelectors) {
+	            try {
+	                List<WebElement> elements = driver.findElements(selector);
+	                if (!elements.isEmpty() && !elements.get(0).getText().isEmpty()) {
+	                    currentMonthYear = elements.get(0).getText();
+	                    System.out.println("Found month header: " + currentMonthYear 
+	                                       + " using: " + selector);
+	                    break;
+	                }
+	            } catch (Exception ignored) {}
+	        }
+
+	        System.out.println("Current calendar display: " + currentMonthYear);
+
+	        if (currentMonthYear.contains(month) && currentMonthYear.contains(year)) {
+	            break;
+	        }
+
+	        // If empty, dump page source snippet to debug
+	        if (currentMonthYear.isEmpty()) {
+	            System.out.println("WARNING: Could not read month header. " +
+	                               "Check browser DevTools for actual class names.");
+	            break; // Avoid infinite loop; remove after debugging
+	        }
+
+	        // Try multiple next-arrow selectors
+	        List<By> nextSelectors = Arrays.asList(
+	            By.xpath("//button[contains(@aria-label,'Next')]"),
+	            By.xpath("//button[contains(@aria-label,'next')]"),
+	            By.xpath("//*[contains(@class,'DayPickerNavigation_rightButton')]"),
+	            By.xpath("//*[contains(@class,'navButton--next')]"),
+	            By.xpath("//*[contains(@class,'next-month')]"),
+	            By.xpath("//*[contains(@class,'rdp-nav_button_next')]")
+	        );
+
+	        boolean clicked = false;
+	        for (By nextSel : nextSelectors) {
+	            try {
+	                List<WebElement> arrows = driver.findElements(nextSel);
+	                if (!arrows.isEmpty()) {
+	                    arrows.get(0).click();
+	                    clicked = true;
+	                    Thread.sleep(500);
+	                    break;
+	                }
+	            } catch (Exception ignored) {}
+	        }
+
+	        if (!clicked) {
+	            System.out.println("WARNING: Could not find next-month arrow.");
+	            break; // Avoid infinite loop
+	        }
+	    }
+
+	    // Step 5: Click the correct day — try multiple day-cell selectors
+	    List<By> daySelectors = Arrays.asList(
+	        By.xpath("//td[contains(@class,'DayPicker-Day') " +
+	                 "and not(contains(@class,'disabled')) " +
+	                 "and not(contains(@class,'outside')) " +
+	                 "and normalize-space(text())='" + day + "']"),
+	        By.xpath("//div[contains(@class,'DayPicker-Day') " +
+	                 "and not(contains(@class,'disabled')) " +
+	                 "and not(contains(@class,'outside')) " +
+	                 "and normalize-space(text())='" + day + "']"),
+	        By.xpath("//button[contains(@class,'CalendarDay') " +
+	                 "and not(contains(@class,'blocked')) " +
+	                 "and normalize-space(text())='" + day + "']"),
+	        By.xpath("//*[@role='gridcell' " +
+	                 "and not(contains(@class,'disabled')) " +
+	                 "and normalize-space(.)='" + day + "']")
+	    );
+
+	    WebElement dayCell = null;
+	    for (By sel : daySelectors) {
+	        try {
+	            dayCell = wait.until(ExpectedConditions.elementToBeClickable(sel));
+	            System.out.println("Found day cell using: " + sel);
+	            break;
+	        } catch (Exception ignored) {}
+	    }
+
+	    if (dayCell == null) {
+	        throw new RuntimeException("Could not find day cell for: " + day);
+	    }
+
+	    JavascriptExecutor js = (JavascriptExecutor) driver;
+	    js.executeScript("arguments[0].click();", dayCell);
+
+	    Thread.sleep(1000);
+	    System.out.println("Date selected: " + date);
+	}
+	   
+	
+	@When("user clicks on search button")
+	public void user_clicks_on_search_button() {
+	    
+	}
+	@Then("user should see available One-Way flights")
+	public void user_should_see_available_one_way_flights() {
+	    
+	}
+
+
+}
+
+

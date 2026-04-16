@@ -1,0 +1,23 @@
+@TS_Flights_01 @REQ_Flights_01 @FunctionalTesting
+Feature: TS_Flights_01 - Search for One-Way and Round-Trip Flights
+  As a user of ixigo Flight
+  I want to search for One-Way and Round-Trip flights
+  By entering source, destination, and travel date
+
+  Background:
+    Given the user is on the ixigo Flight search page
+
+  Scenario Outline: Validate source, destination, and travel date entry
+    When the user enters "<source>" as the source city
+    And the user enters "<destination>" as the destination city
+    And the user selects "<travel_date>" as the travel date
+    Then the search should be initiated successfully
+    
+
+    Examples:
+      | source  | destination | travel_date |
+      | Delhi   | Mumbai      | 2025-08-01  |
+      | Chennai | Bangalore   | 2025-09-15  |
+      | Kolkata | Hyderabad   | 2025-10-10  |
+
+ 

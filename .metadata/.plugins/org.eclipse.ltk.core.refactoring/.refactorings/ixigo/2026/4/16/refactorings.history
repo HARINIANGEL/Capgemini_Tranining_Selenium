@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move element &apos;Scenario1.feature&apos; to &apos;ixigo/src/test/java/featureFile&apos;&#x0D;&#x0A;- Original project: &apos;ixigo&apos;&#x0D;&#x0A;- Destination element: &apos;ixigo/src/test/java/featureFile&apos;&#x0D;&#x0A;- Original element: &apos;Scenario1.feature&apos;&#x0D;&#x0A;- Update references to refactored element" description="Move file" destination="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;featureFile" element1="src/test/java/stepdefinition/Scenario1.feature" files="1" flags="589830" folders="0" id="org.eclipse.jdt.ui.move" policy="org.eclipse.jdt.ui.moveResources" qualified="false" references="true" stamp="1776345575781" units="0" version="1.0"/>
+</session>

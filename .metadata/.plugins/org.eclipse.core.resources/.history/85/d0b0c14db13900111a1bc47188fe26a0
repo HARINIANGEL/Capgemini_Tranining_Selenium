@@ -1,0 +1,1120 @@
+package stepdefinition;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+
+public class FlightsTest {
+	WebDriver driver;
+
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to1(String URL) {
+	  driver.get(URL);
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully1() {
+	   System.out.println("homepage loaded successfully");
+	}
+
+	@Given("the user selects {string} trip type")
+	public void the_user_selects_trip_type1(String TripType) {
+	  driver.findElement(By.xpath("//button[.='One Way']")).click();
+	}
+	@When("the user fills the flight search form with the following details")
+	public void the_user_fills_the_flight_search_form_with_the_following_details() {
+	
+	}
+	@When("the user clicks the {string} button")
+	public void the_user_clicks_the_button(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the flight results page should be displayed")
+	public void the_flight_results_page_should_be_displayed() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("flights from {string} to {string} on {string} should be listed")
+	public void flights_from_to_on_should_be_listed(String string, String string2, String string3) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("each flight card should show airline, departure time, arrival time and fare")
+	public void each_flight_card_should_show_airline_departure_time_arrival_time_and_fare() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the passenger details page")
+	public void the_user_is_on_the_passenger_details_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user enters an invalid email address")
+	public void the_user_enters_an_invalid_email_address(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a validation error {string} should be displayed")
+	public void a_validation_error_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the form should not proceed to the next step")
+	public void the_form_should_not_proceed_to_the_next_step() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the payment page")
+	public void the_user_is_on_the_payment_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user enters an invalid promo code {string}")
+	public void the_user_enters_an_invalid_promo_code(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("an error {string} should be displayed")
+	public void an_error_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("no discount should be applied to the fare")
+	public void no_discount_should_be_applied_to_the_fare() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the payment page")
+	public void the_user_is_on_the_payment_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user enters an invalid promo code {string}")
+	public void the_user_enters_an_invalid_promo_code(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("an error {string} should be displayed")
+	public void an_error_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("no discount should be applied to the fare")
+	public void no_discount_should_be_applied_to_the_fare() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user has performed a flight search")
+	public void the_user_has_performed_a_flight_search(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user applies the airline filter with the following values")
+	public void the_user_applies_the_airline_filter_with_the_following_values(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("only flights operated by {string} should be displayed")
+	public void only_flights_operated_by_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the result count should update accordingly")
+	public void the_result_count_should_update_accordingly() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the flight search page")
+	public void the_user_is_on_the_flight_search_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user opens the traveller selector and sets counts")
+	public void the_user_opens_the_traveller_selector_and_sets_counts(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the traveller count widget should display {string}")
+	public void the_traveller_count_widget_should_display(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the search form should reflect the updated traveller count")
+	public void the_search_form_should_reflect_the_updated_traveller_count() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user selects {string} trip type")
+	public void the_user_selects_trip_type(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user fills the round-trip search form")
+	public void the_user_fills_the_round_trip_search_form(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks the {string} button")
+	public void the_user_clicks_the_button(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the flight results page should be displayed")
+	public void the_flight_results_page_should_be_displayed() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("onward flights for {string} should be shown")
+	public void onward_flights_for_should_be_shown(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("return flights for {string} should be shown")
+	public void return_flights_for_should_be_shown(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the combined fare should reflect round-trip pricing")
+	public void the_combined_fare_should_reflect_round_trip_pricing() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the flight results page with available flights")
+	public void the_user_is_on_the_flight_results_page_with_available_flights() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks on a flight card to view details")
+	public void the_user_clicks_on_a_flight_card_to_view_details() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the flight detail panel should expand and display the following")
+	public void the_flight_detail_panel_should_expand_and_display_the_following(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the payment page")
+	public void the_user_is_on_the_payment_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user enters an invalid promo code {string}")
+	public void the_user_enters_an_invalid_promo_code(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("an error {string} should be displayed")
+	public void an_error_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("no discount should be applied to the fare")
+	public void no_discount_should_be_applied_to_the_fare() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the passenger details page")
+	public void the_user_is_on_the_passenger_details_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user enters an invalid email address")
+	public void the_user_enters_an_invalid_email_address(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a validation error {string} should be displayed")
+	public void a_validation_error_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the form should not proceed to the next step")
+	public void the_form_should_not_proceed_to_the_next_step() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user has performed a flight search")
+	public void the_user_has_performed_a_flight_search(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user applies the airline filter with the following values")
+	public void the_user_applies_the_airline_filter_with_the_following_values(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("only flights operated by {string} should be displayed")
+	public void only_flights_operated_by_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the result count should update accordingly")
+	public void the_result_count_should_update_accordingly() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is logged in to ixigo.com")
+	public void the_user_is_logged_in_to_ixigo_com() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user has selected a flight and landed on the booking page")
+	public void the_user_has_selected_a_flight_and_landed_on_the_booking_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user enters the passenger details")
+	public void the_user_enters_the_passenger_details(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the passenger details should be saved")
+	public void the_passenger_details_should_be_saved() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the booking summary should display the entered details")
+	public void the_booking_summary_should_display_the_entered_details() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is on the flight search page")
+	public void the_user_is_on_the_flight_search_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user opens the traveller selector")
+	public void the_user_opens_the_traveller_selector() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user sets adult count to {string}")
+	public void the_user_sets_adult_count_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("an error {string} should be displayed")
+	public void an_error_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the search button should remain disabled")
+	public void the_search_button_should_remain_disabled() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user has completed passenger details and reached the payment page")
+	public void the_user_has_completed_passenger_details_and_reached_the_payment_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user selects payment method {string} and enters valid payment details")
+	public void the_user_selects_payment_method_and_enters_valid_payment_details(String string, io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the booking confirmation page should be displayed")
+	public void the_booking_confirmation_page_should_be_displayed() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a booking confirmation number should be generated")
+	public void a_booking_confirmation_number_should_be_generated() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a confirmation email should be sent to the registered email")
+	public void a_confirmation_email_should_be_sent_to_the_registered_email() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user is logged in and has an upcoming booking eligible for rescheduling")
+	public void the_user_is_logged_in_and_has_an_upcoming_booking_eligible_for_rescheduling() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user navigates to {string}")
+	public void the_user_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string} for the booking")
+	public void the_user_clicks_for_the_booking(String string, io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user selects the new travel date and confirms")
+	public void the_user_selects_the_new_travel_date_and_confirms() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the booking should be updated to the new date {string}")
+	public void the_booking_should_be_updated_to_the_new_date(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a rescheduling confirmation should be sent to the registered email")
+	public void a_rescheduling_confirmation_should_be_sent_to_the_registered_email() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("any applicable date-change charges should be shown")
+	public void any_applicable_date_change_charges_should_be_shown() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user has completed passenger details and reached the payment page")
+	public void the_user_has_completed_passenger_details_and_reached_the_payment_page() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user selects payment method {string} and enters valid payment details")
+	public void the_user_selects_payment_method_and_enters_valid_payment_details(String string, io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks {string}")
+	public void the_user_clicks(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the booking confirmation page should be displayed")
+	public void the_booking_confirmation_page_should_be_displayed() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a booking confirmation number should be generated")
+	public void a_booking_confirmation_number_should_be_generated() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a confirmation email should be sent to the registered email")
+	public void a_confirmation_email_should_be_sent_to_the_registered_email() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user selects {string} trip type")
+	public void the_user_selects_trip_type(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user fills the flight search form with the following details")
+	public void the_user_fills_the_flight_search_form_with_the_following_details(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user clicks the {string} button")
+	public void the_user_clicks_the_button(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the flight results page should be displayed")
+	public void the_flight_results_page_should_be_displayed() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("flights from {string} to {string} on {string} should be listed")
+	public void flights_from_to_on_should_be_listed(String string, String string2, String string3) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("each flight card should show airline, departure time, arrival time and fare")
+	public void each_flight_card_should_show_airline_departure_time_arrival_time_and_fare() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the ixigo homepage is loaded successfully")
+	public void the_ixigo_homepage_is_loaded_successfully() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user selects {string} trip type")
+	public void the_user_selects_trip_type(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the user submits the flight search with the following invalid data")
+	public void the_user_submits_the_flight_search_with_the_following_invalid_data(io.cucumber.datatable.DataTable dataTable) {
+	    // Write code here that turns the phrase above into concrete actions
+	    // For automatic transformation, change DataTable to one of
+	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+	    //
+	    // For other transformations you can register a DataTableType.
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the search should not be executed")
+	public void the_search_should_not_be_executed() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("a validation error {string} should be displayed")
+	public void a_validation_error_should_be_displayed(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Given("the user opens the browser and navigates to {string}")
+	public void the_user_opens_the_browser_and_navigates_to(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is on the flight results page")
+//	public void the_user_is_on_the_flight_results_page() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user sets the price range filter")
+//	public void the_user_sets_the_price_range_filter(io.cucumber.datatable.DataTable dataTable) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    // For automatic transformation, change DataTable to one of
+//	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+//	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+//	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+//	    //
+//	    // For other transformations you can register a DataTableType.
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("all displayed flight fares should be between ₹{int} and ₹{int}")
+//	public void all_displayed_flight_fares_should_be_between_₹_and_₹(Integer int1, Integer int2) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the filter badge should show the applied price range")
+//	public void the_filter_badge_should_show_the_applied_price_range() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is on the flight search page")
+//	public void the_user_is_on_the_flight_search_page() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user opens the traveller selector")
+//	public void the_user_opens_the_traveller_selector() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user attempts to set adult count to {string}")
+//	public void the_user_attempts_to_set_adult_count_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("an error message indicating maximum traveller limit should be displayed")
+//	public void an_error_message_indicating_maximum_traveller_limit_should_be_displayed() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the count should not exceed the permitted maximum")
+//	public void the_count_should_not_exceed_the_permitted_maximum() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is on the passenger details page")
+//	public void the_user_is_on_the_passenger_details_page() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user enters an invalid email address")
+//	public void the_user_enters_an_invalid_email_address(io.cucumber.datatable.DataTable dataTable) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    // For automatic transformation, change DataTable to one of
+//	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+//	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+//	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+//	    //
+//	    // For other transformations you can register a DataTableType.
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user clicks {string}")
+//	public void the_user_clicks(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("a validation error {string} should be displayed")
+//	public void a_validation_error_should_be_displayed(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the form should not proceed to the next step")
+//	public void the_form_should_not_proceed_to_the_next_step() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is on the flight search page")
+//	public void the_user_is_on_the_flight_search_page() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user opens the traveller selector")
+//	public void the_user_opens_the_traveller_selector() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user attempts to set adult count to {string}")
+//	public void the_user_attempts_to_set_adult_count_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("an error message indicating maximum traveller limit should be displayed")
+//	public void an_error_message_indicating_maximum_traveller_limit_should_be_displayed() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the count should not exceed the permitted maximum")
+//	public void the_count_should_not_exceed_the_permitted_maximum() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is logged in and has a booking past the cancellation window")
+//	public void the_user_is_logged_in_and_has_a_booking_past_the_cancellation_window() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user navigates to {string}")
+//	public void the_user_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user attempts to cancel an overdue booking")
+//	public void the_user_attempts_to_cancel_an_overdue_booking(io.cucumber.datatable.DataTable dataTable) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    // For automatic transformation, change DataTable to one of
+//	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+//	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+//	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+//	    //
+//	    // For other transformations you can register a DataTableType.
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("a restriction message {string} should be displayed")
+//	public void a_restriction_message_should_be_displayed(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the {string} option should be disabled or hidden")
+//	public void the_option_should_be_disabled_or_hidden(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is logged in and has a confirmed booking")
+//	public void the_user_is_logged_in_and_has_a_confirmed_booking() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user navigates to {string}")
+//	public void the_user_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user clicks {string} for an existing booking")
+//	public void the_user_clicks_for_an_existing_booking(String string, io.cucumber.datatable.DataTable dataTable) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    // For automatic transformation, change DataTable to one of
+//	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+//	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+//	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+//	    //
+//	    // For other transformations you can register a DataTableType.
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("a PDF e-ticket should be downloaded")
+//	public void a_pdf_e_ticket_should_be_downloaded() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the PDF should contain passenger name, flight details and PNR number")
+//	public void the_pdf_should_contain_passenger_name_flight_details_and_pnr_number() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is on the passenger details page")
+//	public void the_user_is_on_the_passenger_details_page() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user leaves all mandatory fields blank")
+//	public void the_user_leaves_all_mandatory_fields_blank(io.cucumber.datatable.DataTable dataTable) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    // For automatic transformation, change DataTable to one of
+//	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+//	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+//	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+//	    //
+//	    // For other transformations you can register a DataTableType.
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user clicks {string}")
+//	public void the_user_clicks(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("field-level validation messages should be displayed for all mandatory fields")
+//	public void field_level_validation_messages_should_be_displayed_for_all_mandatory_fields() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the user should not be navigated away from the booking page")
+//	public void the_user_should_not_be_navigated_away_from_the_booking_page() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user is logged in and has an upcoming booking eligible for rescheduling")
+//	public void the_user_is_logged_in_and_has_an_upcoming_booking_eligible_for_rescheduling() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user navigates to {string}")
+//	public void the_user_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user clicks {string} for the booking")
+//	public void the_user_clicks_for_the_booking(String string, io.cucumber.datatable.DataTable dataTable) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    // For automatic transformation, change DataTable to one of
+//	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+//	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+//	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+//	    //
+//	    // For other transformations you can register a DataTableType.
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user selects the new travel date and confirms")
+//	public void the_user_selects_the_new_travel_date_and_confirms() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the booking should be updated to the new date {string}")
+//	public void the_booking_should_be_updated_to_the_new_date(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("a rescheduling confirmation should be sent to the registered email")
+//	public void a_rescheduling_confirmation_should_be_sent_to_the_registered_email() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("any applicable date-change charges should be shown")
+//	public void any_applicable_date_change_charges_should_be_shown() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user opens the browser and navigates to {string}")
+//	public void the_user_opens_the_browser_and_navigates_to(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the ixigo homepage is loaded successfully")
+//	public void the_ixigo_homepage_is_loaded_successfully() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Given("the user has completed passenger details and reached the payment page")
+//	public void the_user_has_completed_passenger_details_and_reached_the_payment_page() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user selects payment method {string} and enters valid payment details")
+//	public void the_user_selects_payment_method_and_enters_valid_payment_details(String string, io.cucumber.datatable.DataTable dataTable) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    // For automatic transformation, change DataTable to one of
+//	    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+//	    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+//	    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+//	    //
+//	    // For other transformations you can register a DataTableType.
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@When("the user clicks {string}")
+//	public void the_user_clicks(String string) {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("the booking confirmation page should be displayed")
+//	public void the_booking_confirmation_page_should_be_displayed() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("a booking confirmation number should be generated")
+//	public void a_booking_confirmation_number_should_be_generated() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//	@Then("a confirmation email should be sent to the registered email")
+//	public void a_confirmation_email_should_be_sent_to_the_registered_email() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//
+//	
+//}
+	} 

@@ -1,0 +1,454 @@
+
+@IxigoFlights @Regression
+Feature: Ixigo Flights Module - End to End Test Coverage
+
+  As a user of ixigo.com
+  I want to search, filter, book, pay and manage flights
+  So that I can plan and manage my air travel seamlessly
+
+  Background:
+    Given the user opens the browser and navigates to "https://www.ixigo.com/"
+    And the ixigo homepage is loaded successfully
+
+
+  @TC_FL_01 @Positive @SearchFlight @REQ_Flights_01
+  Scenario Outline: Search one-way flight with valid source and destination
+    Given the user selects "<tripType>" trip type
+    When the user fills the flight search form with the following details
+    
+      | Field       | Value        |
+      | Source      | <source>     |
+      | Destination | <destination>|
+      | TravelDate  | <travelDate> |
+      | Adults      | <adults>     |
+      | Class       | <cabinClass> |
+      
+    And the user clicks the "Search Flights" button
+    Then the flight results page should be displayed
+    And flights from "<source>" to "<destination>" on "<travelDate>" should be listed
+    And each flight card should show airline, departure time, arrival time and fare
+
+    Examples:
+      | tripType | source       | destination  | travelDate  | adults | cabinClass |
+      | One Way  | Chennai(MAA) | Delhi(DEL)   | 25-Apr-2026 | 1      | Economy    |
+      | One Way  | Mumbai(BOM)  | Kolkata(CCU) | 02-May-2026 | 2      | Economy    |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_02 | Search Round-Trip Flight | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_02 @Positive @RoundTrip @REQ_Flights_01
+  Scenario Outline: Search round-trip flight with valid departure and return dates
+    Given the user selects "Round Trip" trip type
+    When the user fills the round-trip search form
+      | Field          | Value          |
+      | Source         | <source>       |
+      | Destination    | <destination>  |
+      | DepartureDate  | <depDate>      |
+      | ReturnDate     | <retDate>      |
+      | Adults         | <adults>       |
+      | Class          | <cabinClass>   |
+    And the user clicks the "Search Flights" button
+    Then the flight results page should be displayed
+    And onward flights for "<depDate>" should be shown
+    And return flights for "<retDate>" should be shown
+    And the combined fare should reflect round-trip pricing
+
+    Examples:
+      | source       | destination  | depDate     | retDate     | adults | cabinClass |
+      | Chennai(MAA) | Mumbai(BOM)  | 01-May-2026 | 10-May-2026 | 1      | Economy    |
+      | Delhi(DEL)   | Goa(GOI)     | 15-May-2026 | 22-May-2026 | 2      | Economy    |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_03 | Search Without Source | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_03 @Negative @Validation @REQ_Flights_01
+  Scenario: Search flight with empty source field shows validation error
+    Given the user selects "One Way" trip type
+    When the user submits the flight search with the following invalid data
+      | Field       | Value      |
+      | Source      |            |
+      | Destination | Delhi      |
+      | TravelDate  | 25-Apr-2026|
+      | Adults      | 1          |
+    Then the search should not be executed
+    And a validation error "Please enter source city" should be displayed
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_04 | Same Source and Destination | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_04 @Negative @Validation @REQ_Flights_01
+  Scenario Outline: Validation error when source and destination are the same city
+    Given the user selects "One Way" trip type
+    When the user enters the same city for source and destination
+      | Field       | Value   |
+      | Source      | <city>  |
+      | Destination | <city>  |
+      | TravelDate  | 25-Apr-2026 |
+    And the user clicks the "Search Flights" button
+    Then a validation error "Source and destination cannot be the same" should be displayed
+
+    Examples:
+      | city         |
+      | Chennai(MAA) |
+      | Delhi(DEL)   |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_05 | Past Date Selection | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_05 @Negative @Validation @REQ_Flights_01
+  Scenario: User cannot select a past date for travel
+    Given the user selects "One Way" trip type
+    And the user enters source "Chennai(MAA)" and destination "Delhi(DEL)"
+    When the user attempts to select a past travel date "<pastDate>"
+      | Field      | Value       |
+      | TravelDate | 15-Apr-2026 |
+    Then the past date should be disabled in the date picker
+    Or a validation error "Please select a future travel date" should be displayed
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_06 | Select Travellers | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_06 @Positive @TravellerSelection @REQ_Flights_01
+  Scenario Outline: User selects number of travellers successfully
+    Given the user is on the flight search page
+    When the user opens the traveller selector and sets counts
+      | Traveller Type | Count    |
+      | Adults         | <adults> |
+      | Children       | <child>  |
+      | Infants        | <infant> |
+    Then the traveller count widget should display "<displayText>"
+    And the search form should reflect the updated traveller count
+
+    Examples:
+      | adults | child | infant | displayText          |
+      | 2      | 1     | 0      | 2 Adults, 1 Child    |
+      | 1      | 0     | 1      | 1 Adult, 1 Infant    |
+      | 3      | 2     | 1      | 3 Adults, 2 Children, 1 Infant |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_07 | Select 0 Travellers | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_07 @Negative @Validation @REQ_Flights_01
+  Scenario: Setting traveller count to zero shows an error
+    Given the user is on the flight search page
+    When the user opens the traveller selector
+    And the user sets adult count to "0"
+    Then an error "Minimum 1 traveller required" should be displayed
+    And the search button should remain disabled
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_08 | Exceed Maximum Travellers | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_08 @Negative @Boundary @REQ_Flights_01
+  Scenario Outline: Error displayed when travellers exceed the maximum limit
+    Given the user is on the flight search page
+    When the user opens the traveller selector
+    And the user attempts to set adult count to "<count>"
+    Then an error message indicating maximum traveller limit should be displayed
+    And the count should not exceed the permitted maximum
+
+    Examples:
+      | count |
+      | 10    |
+      | 15    |
+
+  # ===========================================================================
+  # REQ_Flights_02 | FILTER & VIEW RESULTS (TC_FL_09 – TC_FL_12)
+  # ===========================================================================
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_09 | Apply Airline Filter | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_09 @Positive @Filter @REQ_Flights_02
+  Scenario Outline: Filter flight results by airline
+    Given the user has performed a flight search
+      | Source      | Chennai(MAA) |
+      | Destination | Delhi(DEL)   |
+      | Date        | 25-Apr-2026  |
+    When the user applies the airline filter with the following values
+      | Airline   |
+      | <airline> |
+    Then only flights operated by "<airline>" should be displayed
+    And the result count should update accordingly
+
+    Examples:
+      | airline    |
+      | IndiGo     |
+      | Air India  |
+      | SpiceJet   |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_10 | Apply Price Filter | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_10 @Positive @Filter @REQ_Flights_02
+  Scenario Outline: Filter flight results by price range
+    Given the user is on the flight results page
+    When the user sets the price range filter
+      | Field    | Value     |
+      | MinPrice | <minPrice>|
+      | MaxPrice | <maxPrice>|
+    Then all displayed flight fares should be between ₹<minPrice> and ₹<maxPrice>
+    And the filter badge should show the applied price range
+
+    Examples:
+      | minPrice | maxPrice |
+      | 2000     | 5000     |
+      | 5000     | 10000    |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_11 | Apply Extreme / Invalid Price Filter | Edge Case
+  # ---------------------------------------------------------------------------
+  @TC_FL_11 @EdgeCase @Filter @REQ_Flights_02
+  Scenario: No flights found when extreme price filter is applied
+    Given the user is on the flight results page
+    When the user sets the price range filter
+      | Field    | Value |
+      | MinPrice | 100   |
+      | MaxPrice | 200   |
+    Then a "No flights found" message should be displayed
+    And the results panel should be empty
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_12 | View Flight Details | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_12 @Positive @FlightDetails @REQ_Flights_02
+  Scenario: User views detailed information for a selected flight
+    Given the user is on the flight results page with available flights
+    When the user clicks on a flight card to view details
+    Then the flight detail panel should expand and display the following
+      | Section              | Expected Content               |
+      | Flight Number        | Airline code + flight number   |
+      | Departure Time       | HH:MM format                   |
+      | Arrival Time         | HH:MM format                   |
+      | Duration             | Hours and minutes              |
+      | Base Fare            | Amount in INR                  |
+      | Taxes and Fees       | Itemised breakdown             |
+      | Cabin Baggage        | Weight in kg (e.g. 7 kg)       |
+      | Check-in Baggage     | Weight in kg (e.g. 15 kg)      |
+      | Cancellation Charges | Policy / fee amount            |
+
+  # ===========================================================================
+  # REQ_Flights_03 | BOOKING & PAYMENT (TC_FL_13 – TC_FL_19)
+  # ===========================================================================
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_13 | Enter Valid Passenger Details | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_13 @Positive @Booking @REQ_Flights_03
+  Scenario Outline: Passenger details accepted successfully during booking
+    Given the user is logged in to ixigo.com
+    And the user has selected a flight and landed on the booking page
+    When the user enters the passenger details
+      | Field      | Value         |
+      | First Name | <firstName>   |
+      | Last Name  | <lastName>    |
+      | Age        | <age>         |
+      | Gender     | <gender>      |
+      | Email      | <email>       |
+      | Phone      | <phone>       |
+    And the user clicks "Continue"
+    Then the passenger details should be saved
+    And the booking summary should display the entered details
+
+    Examples:
+      | firstName | lastName | age | gender | email              | phone      |
+      | Ravi      | Kumar    | 28  | Male   | ravi@test.com      | 9876543210 |
+      | Priya     | Sharma   | 32  | Female | priya@test.com     | 9123456789 |
+      | Arjun     | Mehta    | 45  | Male   | arjun@test.com     | 9988776655 |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_14 | Invalid Email Format | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_14 @Negative @Validation @REQ_Flights_03
+  Scenario Outline: Error shown for invalid email format in booking form
+    Given the user is on the passenger details page
+    When the user enters an invalid email address
+      | Field | Value   |
+      | Email | <email> |
+    And the user clicks "Continue"
+    Then a validation error "Please enter a valid email address" should be displayed
+    And the form should not proceed to the next step
+
+    Examples:
+      | email      |
+      | abc@        |
+      | testuser   |
+      | @domain.com|
+      | test @x.com|
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_15 | Empty Mandatory Fields | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_15 @Negative @Validation @REQ_Flights_03
+  Scenario: Validation messages shown when mandatory fields are left blank
+    Given the user is on the passenger details page
+    When the user leaves all mandatory fields blank
+      | Field      | Value |
+      | First Name |       |
+      | Last Name  |       |
+      | Age        |       |
+      | Gender     |       |
+      | Email      |       |
+      | Phone      |       |
+    And the user clicks "Continue"
+    Then field-level validation messages should be displayed for all mandatory fields
+    And the user should not be navigated away from the booking page
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_16 | Successful Payment | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_16 @Positive @Payment @REQ_Flights_03
+  Scenario Outline: Booking confirmed after successful payment
+    Given the user has completed passenger details and reached the payment page
+    When the user selects payment method "<paymentMethod>" and enters valid payment details
+      | Field         | Value           |
+      | PaymentMethod | <paymentMethod> |
+      | CardNumber    | <cardNumber>    |
+      | Expiry        | <expiry>        |
+      | CVV           | <cvv>           |
+    And the user clicks "Pay Now"
+    Then the booking confirmation page should be displayed
+    And a booking confirmation number should be generated
+    And a confirmation email should be sent to the registered email
+
+    Examples:
+      | paymentMethod | cardNumber       | expiry  | cvv |
+      | Credit Card   | 4111111111111111 | 12/2027 | 123 |
+      | Debit Card    | 5500000000000004 | 06/2026 | 456 |
+      | UPI           | testuser@upi     |         |     |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_17 | Payment Failure with Invalid Card | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_17 @Negative @Payment @REQ_Flights_03
+  Scenario Outline: Payment fails when invalid card details are entered
+    Given the user is on the payment page
+    When the user enters invalid card details
+      | Field      | Value         |
+      | CardNumber | <cardNumber>  |
+      | Expiry     | <expiry>      |
+      | CVV        | <cvv>         |
+    And the user clicks "Pay Now"
+    Then a "Payment Failed" message should be displayed
+    And the booking should not be confirmed
+    And the user should be given an option to retry payment
+
+    Examples:
+      | cardNumber       | expiry  | cvv |
+      | 1234567890123456 | 01/2020 | 000 |
+      | 0000000000000000 | 13/2025 | 99  |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_18 | Apply Valid Promo Code | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_18 @Positive @PromoCode @REQ_Flights_03
+  Scenario Outline: Discount applied when valid promo code is entered
+    Given the user is on the payment page with a booking summary
+    When the user enters the promo code "<promoCode>" in the promo field
+    And the user clicks "Apply"
+    Then the discount should be applied to the total fare
+    And the updated fare with discount "<discountLabel>" should be displayed
+    And the savings amount should be shown
+
+    Examples:
+      | promoCode | discountLabel      |
+      | IXIGO10   | 10% Off Applied    |
+      | FIRST100  | ₹100 Off Applied   |
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_19 | Apply Invalid Promo Code | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_19 @Negative @PromoCode @REQ_Flights_03
+  Scenario Outline: Error shown when an invalid promo code is entered
+    Given the user is on the payment page
+    When the user enters an invalid promo code "<promoCode>"
+    And the user clicks "Apply"
+    Then an error "Invalid or expired promo code" should be displayed
+    And no discount should be applied to the fare
+
+    Examples:
+      | promoCode |
+      | ABC123    |
+      | EXPIRED99 |
+      | $$HACK$$  |
+
+  # ===========================================================================
+  # REQ_Flights_04 | MANAGE BOOKINGS (TC_FL_20 – TC_FL_24)
+  # ===========================================================================
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_20 | View Booking History | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_20 @Positive @ManageBookings @REQ_Flights_04
+  Scenario: Logged-in user can view booking history
+    Given the user is logged in to ixigo.com
+    When the user navigates to "My Bookings" section
+    Then all past and upcoming flight bookings should be listed
+    And each booking should display the following details
+      | Field           | Expected           |
+      | Booking ID      | Unique reference   |
+      | Flight Route    | Source → Destination|
+      | Travel Date     | DD-MMM-YYYY format |
+      | Passenger Name  | Traveller name     |
+      | Booking Status  | Confirmed/Cancelled|
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_21 | Download E-Ticket | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_21 @Positive @ETicket @REQ_Flights_04
+  Scenario: User downloads e-ticket for a confirmed booking
+    Given the user is logged in and has a confirmed booking
+    When the user navigates to "My Bookings"
+    And the user clicks "Download Ticket" for an existing booking
+      | Booking Reference | Passenger   | Route             | Date        |
+      | IXG2026001        | Ravi Kumar  | Chennai → Delhi   | 25-Apr-2026 |
+    Then a PDF e-ticket should be downloaded
+    And the PDF should contain passenger name, flight details and PNR number
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_22 | Cancel Booking (Within Deadline) | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_22 @Positive @CancelBooking @REQ_Flights_04
+  Scenario: User cancels a booking successfully within the cancellation window
+    Given the user is logged in and has an upcoming booking
+    When the user navigates to "My Bookings"
+    And the user clicks "Cancel Booking" for the selected booking
+      | Booking Reference | Flight       | TravelDate  |
+      | IXG2026002        | 6E-201       | 30-Apr-2026 |
+    And the user confirms the cancellation in the confirmation dialog
+    Then the booking status should change to "Cancelled"
+    And a cancellation confirmation should be sent to the registered email
+    And any applicable refund information should be displayed
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_23 | Cancel Booking After Deadline | Negative
+  # ---------------------------------------------------------------------------
+  @TC_FL_23 @Negative @CancelBooking @REQ_Flights_04
+  Scenario: Cancellation restricted when attempted after the cancellation deadline
+    Given the user is logged in and has a booking past the cancellation window
+    When the user navigates to "My Bookings"
+    And the user attempts to cancel an overdue booking
+      | Booking Reference | Flight | TravelDate  | CancellationDeadline |
+      | IXG2026003        | AI-101 | 16-Apr-2026 | 15-Apr-2026          |
+    Then a restriction message "Cancellation not allowed after deadline" should be displayed
+    And the "Cancel Booking" option should be disabled or hidden
+
+  # ---------------------------------------------------------------------------
+  # TC_FL_24 | Reschedule Booking | Positive
+  # ---------------------------------------------------------------------------
+  @TC_FL_24 @Positive @Reschedule @REQ_Flights_04
+  Scenario Outline: User reschedules a flight booking to a new date
+    Given the user is logged in and has an upcoming booking eligible for rescheduling
+    When the user navigates to "My Bookings"
+    And the user clicks "Reschedule" for the booking
+      | Booking Reference | Current Date | New Date     |
+      | <bookingRef>      | <currentDate>| <newDate>    |
+    And the user selects the new travel date and confirms
+    Then the booking should be updated to the new date "<newDate>"
+    And a rescheduling confirmation should be sent to the registered email
+    And any applicable date-change charges should be shown
+
+    Examples:
+      | bookingRef | currentDate | newDate     |
+      | IXG2026004 | 25-Apr-2026 | 05-May-2026 |
+      | IXG2026005 | 02-May-2026 | 12-May-2026 |

@@ -1,0 +1,237 @@
+package stepdefinition;
+
+import java.time.Duration;
+import java.util.Arrays;
+import java.util.Date;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.util.List;
+
+import com.networknt.schema.OutputFormat.List;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Flight {
+	WebDriver driver=new ChromeDriver();
+	WebDriverWait wait;
+	@Given("user is on the flight booking page")
+	public void user_is_on_the_flight_booking_page() {
+		driver.get("https://www.ixigo.com/flights");
+	   System.out.println("user is on flight booking page");
+	}
+	@When("user selects {string} trip type")
+	public void user_selects_trip_type(String string) {
+	   driver.findElement(By.xpath("//button[.='One Way']")).click();
+	}
+	@When("user enters source as {string}")
+	public void user_enters_source_as(String source) throws InterruptedException {
+		 // Step 1: Click the 'From' span to open the input
+	    WebElement from_field = driver.findElement(By.xpath("//span[text()='From']"));
+	    from_field.click();
+	    Thread.sleep(1000);
+
+	    // Step 2: Find the actual input field and type
+	    WebElement from_input = driver.findElement(
+	        By.xpath("//label[text()='From']/..//input")
+	    );
+	    from_input.clear();
+	    from_input.sendKeys(source);
+	    Thread.sleep(3000); // Wait for dropdown suggestions to fully load
+	    WebElement dropdown = driver.findElement(By.xpath("//span[contains(.,'" + source + "')]"));
+
+	 // Force click using JavaScript
+	 JavascriptExecutor js = (JavascriptExecutor) driver;
+	 js.executeScript("arguments[0].click();", dropdown);
+	    
+	    
+	    
+//		WebElement from_field = driver.findElement(By.xpath("//span[text()='From']"));
+//				from_field.click();
+//		from_field.sendKeys("Chennai");
+//		Thread.sleep(4000);
+//		from_field.sendKeys(Keys.ARROW_DOWN);
+//		from_field.sendKeys(Keys.ENTER);
+//		
+//		 WebElement fromLabel=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[text()='From']")));
+//	     fromLabel.click();
+//	     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//label[text()='From']/..//input"))).sendKeys(source, Keys.ENTER);
+//	        
+//	     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[contains(.,'"+source+"')]"))).click();
+	}
+	@When("user enters destination as {string}")
+	public void user_enters_destination_as(String Destination) throws InterruptedException {
+		 // Step 1: Click the 'From' span to open the input
+	    WebElement from_field = driver.findElement(By.xpath("//span[text()='To']"));
+	    from_field.click();
+	    Thread.sleep(1000);
+
+	    // Step 2: Find the actual input field and type
+	    WebElement from_input = driver.findElement(
+	        By.xpath("//label[text()='To']/..//input")
+	    );
+	    from_input.clear();
+	    from_input.sendKeys(Destination);
+	    Thread.sleep(3000); // Wait for dropdown suggestions to fully load
+	    WebElement dropdown = driver.findElement(By.xpath("//span[contains(.,'" + Destination + "')]"));
+
+	 // Force click using JavaScript
+	 JavascriptExecutor js = (JavascriptExecutor) driver;
+	 js.executeScript("arguments[0].click();", dropdown);
+	    
+	   
+	}
+	@When("user selects travel date {string}")
+	public void user_selects_travel_date(String date) throws InterruptedException {
+		    JavascriptExecutor js = (JavascriptExecutor) driver;
+		    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+		    // ===== DEBUG: Find the departure date field =====
+		    // Print ALL elements with 'departureDate' or 'date' in their attributes
+		    String dateFields = (String) js.executeScript(
+		        "var results = [];" +
+		        "var allEls = document.querySelectorAll('*');" +
+		        "allEls.forEach(function(el) {" +
+		        "    var testId = el.getAttribute('data-testid') || '';" +
+		        "    var placeholder = el.getAttribute('placeholder') || '';" +
+		        "    var cls = el.className || '';" +
+		        "    var id = el.id || '';" +
+		        "    if (testId.toLowerCase().includes('date') || " +
+		        "        testId.toLowerCase().includes('depart') || " +
+		        "        placeholder.toLowerCase().includes('date') || " +
+		        "        id.toLowerCase().includes('date') || " +
+		        "        id.toLowerCase().includes('depart')) {" +
+		        "        results.push({" +
+		        "            tag: el.tagName," +
+		        "            id: id," +
+		        "            class: cls," +
+		        "            testId: testId," +
+		        "            placeholder: placeholder," +
+		        "            text: el.innerText ? el.innerText.trim().substring(0,50) : ''," +
+		        "            isVisible: el.offsetParent !== null" +
+		        "        });" +
+		        "    }" +
+		        "});" +
+		        "return JSON.stringify(results, null, 2);"
+		    );
+		    System.out.println("====== DEPARTURE DATE FIELD CANDIDATES ======");
+		    System.out.println(dateFields);
+		    System.out.println("=============================================");
+
+		    // Try clicking using different strategies
+		    System.out.println("--- Trying By.xpath p[@data-testid='departureDate'] ---");
+		    List<WebElement> els1 = driver.findElements(By.xpath("//p[@data-testid='departureDate']"));
+		    System.out.println("Found: " + els1.size() + " elements");
+
+		    System.out.println("--- Trying any tag with data-testid=departureDate ---");
+		    List<WebElement> els2 = driver.findElements(By.cssSelector("[data-testid='departureDate']"));
+		    System.out.println("Found: " + els2.size() + " elements");
+		    if (!els2.isEmpty()) {
+		        System.out.println("Tag: " + els2.get(0).getTagName());
+		        System.out.println("Text: " + els2.get(0).getText());
+		        System.out.println("Displayed: " + els2.get(0).isDisplayed());
+		    }
+
+		    System.out.println("--- Trying data-testid contains 'depart' ---");
+		    List<WebElement> els3 = driver.findElements(By.cssSelector("[data-testid*='epart']"));
+		    System.out.println("Found: " + els3.size() + " elements");
+		    els3.forEach(e -> System.out.println("  -> " + e.getTagName() 
+		                                        + " | " + e.getAttribute("data-testid") 
+		                                        + " | " + e.getText()));
+
+		    // Attempt actual click with best available element
+		    WebElement targetField = null;
+
+		    if (!els2.isEmpty()) {
+		        targetField = els2.get(0);
+		        System.out.println("Using CSS [data-testid='departureDate']");
+		    } else if (!els3.isEmpty()) {
+		        targetField = els3.get(0);
+		        System.out.println("Using CSS [data-testid*='epart']");
+		    } else if (!els1.isEmpty()) {
+		        targetField = els1.get(0);
+		        System.out.println("Using XPath p[@data-testid='departureDate']");
+		    }
+
+		    if (targetField != null) {
+		        // Try normal click first
+		        try {
+		            targetField.click();
+		            System.out.println("Normal click succeeded");
+		        } catch (Exception e1) {
+		            System.out.println("Normal click failed: " + e1.getMessage());
+		            // Try JS click
+		            try {
+		                js.executeScript("arguments[0].click();", targetField);
+		                System.out.println("JS click succeeded");
+		            } catch (Exception e2) {
+		                System.out.println("JS click failed: " + e2.getMessage());
+		                // Try Actions click
+		                try {
+		                    new org.openqa.selenium.interactions.Actions(driver)
+		                        .moveToElement(targetField)
+		                        .click()
+		                        .perform();
+		                    System.out.println("Actions click succeeded");
+		                } catch (Exception e3) {
+		                    System.out.println("Actions click failed: " + e3.getMessage());
+		                }
+		            }
+		        }
+		    } else {
+		        System.out.println("NO DEPARTURE DATE FIELD FOUND AT ALL");
+		        // Dump all data-testid attributes on the page
+		        String allTestIds = (String) js.executeScript(
+		            "var results = [];" +
+		            "document.querySelectorAll('[data-testid]').forEach(function(el) {" +
+		            "    results.push(el.getAttribute('data-testid') + ' | ' + el.tagName);" +
+		            "});" +
+		            "return results.join('\\n');"
+		        );
+		        System.out.println("====== ALL data-testid VALUES ON PAGE ======");
+		        System.out.println(allTestIds);
+		        System.out.println("===========================================");
+		    }
+
+		    Thread.sleep(3000); // Wait and check if calendar opened
+
+		    // Check if calendar appeared
+		    String calendarCheck = (String) js.executeScript(
+		        "var allEls = document.querySelectorAll('*');" +
+		        "var results = [];" +
+		        "allEls.forEach(function(el) {" +
+		        "    var text = el.innerText ? el.innerText.trim() : '';" +
+		        "    if ((text.includes('April') || text.includes('Apr') || text.includes('2026'))" +
+		        "        && text.length < 40 && el.children.length === 0) {" +
+		        "        results.push({tag: el.tagName, class: el.className, text: text});" +
+		        "    }" +
+		        "});" +
+		        "return JSON.stringify(results, null, 2);"
+		    );
+		    System.out.println("====== CALENDAR VISIBLE AFTER CLICK? ======");
+		    System.out.println(calendarCheck);
+		    System.out.println("===========================================");
+		}
+	   
+	
+	@When("user clicks on search button")
+	public void user_clicks_on_search_button() {
+	    
+	}
+	@Then("user should see available One-Way flights")
+	public void user_should_see_available_one_way_flights() {
+	    
+	}
+
+
+}
+
+
