@@ -3,19 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest">
+      <class name="com.orangehrm.seleniumuiframework.recruitment.VacancyTest">
         <methods>
-          <include name="configAfterTest"/>
-          <include name="configAftermethod"/>
-          <include name="configBeforeSuite"/>
-          <include name="configAfterClass"/>
-          <include name="addVacancy"/>
-          <include name="beforeClass"/>
-          <include name="configBeforeTest"/>
-          <include name="aftersuite"/>
-          <include name="configBeforeMethod"/>
+          <include name="logOut"/>
+          <include name="logIn"/>
+          <include name="launchingBrowser"/>
         </methods>
-      </class> <!-- com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest -->
+      </class> <!-- com.orangehrm.seleniumuiframework.recruitment.VacancyTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

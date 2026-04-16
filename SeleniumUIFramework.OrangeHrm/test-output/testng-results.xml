@@ -1,103 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="2" total="5" passed="1" failed="1" skipped="1">
   <reporter-output>
-    <line>
-      <![CDATA[--Executing before suite method--]]>
-    </line>
-    <line>
-      <![CDATA[--Executing before Test method--]]>
-    </line>
-    <line>
-      <![CDATA[--Launching the Browser--]]>
-    </line>
-    <line>
-      <![CDATA[---Nqavigating to an Application ANd loggingIn --]]>
-    </line>
-    <line>
-      <![CDATA[Test case status: fail]]>
-    </line>
-    <line>
-      <![CDATA[--Executing After Method--]]>
-    </line>
-    <line>
-      <![CDATA[--Executing After Class Method--]]>
-    </line>
-    <line>
-      <![CDATA[--Executing After Test Method--]]>
-    </line>
-    <line>
-      <![CDATA[--executing after suite--]]>
-    </line>
   </reporter-output>
-  <suite started-at="2026-03-26T08:39:31 IST" name="Default suite" finished-at="2026-03-26T08:40:19 IST" duration-ms="47829">
+  <suite started-at="2026-03-28T10:21:28 IST" name="Default suite" finished-at="2026-03-28T10:21:42 IST" duration-ms="13893">
     <groups>
     </groups>
-    <test started-at="2026-03-26T08:39:31 IST" name="Default test" finished-at="2026-03-26T08:40:19 IST" duration-ms="47829">
-      <class name="com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest">
-        <test-method is-config="true" signature="configBeforeSuite()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:31 IST" name="configBeforeSuite" finished-at="2026-03-26T08:39:31 IST" duration-ms="17" status="PASS">
+    <test started-at="2026-03-28T10:21:28 IST" name="Default test" finished-at="2026-03-28T10:21:42 IST" duration-ms="13893">
+      <class name="com.orangehrm.seleniumuiframework.recruitment.VacancyTest">
+        <test-method signature="launchingBrowser()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.VacancyTest@22f59fa]" started-at="2026-03-28T10:21:28 IST" name="launchingBrowser" finished-at="2026-03-28T10:21:32 IST" duration-ms="4603" status="PASS">
           <reporter-output>
-            <line>
-              <![CDATA[--Executing before suite method--]]>
-            </line>
           </reporter-output>
-        </test-method> <!-- configBeforeSuite -->
-        <test-method is-config="true" signature="configBeforeTest()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:31 IST" name="configBeforeTest" finished-at="2026-03-26T08:39:31 IST" duration-ms="2" status="PASS">
+        </test-method> <!-- launchingBrowser -->
+        <test-method signature="logIn()[pri:1, instance:com.orangehrm.seleniumuiframework.recruitment.VacancyTest@22f59fa]" started-at="2026-03-28T10:21:32 IST" name="logIn" finished-at="2026-03-28T10:21:42 IST" depends-on-methods="com.orangehrm.seleniumuiframework.recruitment.VacancyTest.launchingBrowser" duration-ms="9196" status="FAIL">
+          <exception class="org.openqa.selenium.NoSuchWindowException">
+            <message>
+              <![CDATA[no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=146.0.7680.165)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '23'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [992a4046f3d670f64c7ee7b68acf34f2, findElement {value=username, using=name}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.165, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\HARINI~1\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62474}, goog:processID: 10744, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62474/devtoo..., se:cdpVersion: 146.0.7680.165, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 992a4046f3d670f64c7ee7b68acf34f2]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.NoSuchWindowException: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=146.0.7680.165)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '23'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [992a4046f3d670f64c7ee7b68acf34f2, findElement {value=username, using=name}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.165, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\HARINI~1\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62474}, goog:processID: 10744, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62474/devtoo..., se:cdpVersion: 146.0.7680.165, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 992a4046f3d670f64c7ee7b68acf34f2
+at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:501)
+at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:485)
+at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:215)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:557)
+at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:66)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:380)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:374)
+at com.orangehrm.seleniumuiframework.recruitment.VacancyTest.logIn(VacancyTest.java:28)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.NoSuchWindowException -->
           <reporter-output>
-            <line>
-              <![CDATA[--Executing before Test method--]]>
-            </line>
           </reporter-output>
-        </test-method> <!-- configBeforeTest -->
-        <test-method is-config="true" signature="beforeClass()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:31 IST" name="beforeClass" finished-at="2026-03-26T08:39:33 IST" duration-ms="1817" status="PASS">
+        </test-method> <!-- logIn -->
+        <test-method signature="logOut()[pri:4, instance:com.orangehrm.seleniumuiframework.recruitment.VacancyTest@22f59fa]" started-at="2026-03-28T10:21:42 IST" name="logOut" finished-at="2026-03-28T10:21:42 IST" depends-on-methods="com.orangehrm.seleniumuiframework.recruitment.VacancyTest.logIn" duration-ms="0" status="SKIP">
+          <exception class="java.lang.Throwable">
+            <message>
+              <![CDATA[Method com.orangehrm.seleniumuiframework.recruitment.VacancyTest.logOut() on instance com.orangehrm.seleniumuiframework.recruitment.VacancyTest@22f59fa depends on not successfully finished methods 
+[com.orangehrm.seleniumuiframework.recruitment.VacancyTest.logIn() on instance com.orangehrm.seleniumuiframework.recruitment.VacancyTest@22f59fa]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.Throwable: Method com.orangehrm.seleniumuiframework.recruitment.VacancyTest.logOut() on instance com.orangehrm.seleniumuiframework.recruitment.VacancyTest@22f59fa depends on not successfully finished methods 
+[com.orangehrm.seleniumuiframework.recruitment.VacancyTest.logIn() on instance com.orangehrm.seleniumuiframework.recruitment.VacancyTest@22f59fa]
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:159)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.Throwable -->
           <reporter-output>
-            <line>
-              <![CDATA[--Launching the Browser--]]>
-            </line>
           </reporter-output>
-        </test-method> <!-- beforeClass -->
-        <test-method is-config="true" signature="configBeforeMethod()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:33 IST" name="configBeforeMethod" finished-at="2026-03-26T08:39:49 IST" duration-ms="16232" status="PASS">
-          <reporter-output>
-            <line>
-              <![CDATA[---Nqavigating to an Application ANd loggingIn --]]>
-            </line>
-          </reporter-output>
-        </test-method> <!-- configBeforeMethod -->
-        <test-method signature="addVacancy()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:39:49 IST" name="addVacancy" finished-at="2026-03-26T08:40:16 IST" duration-ms="26668" status="PASS">
-          <reporter-output>
-            <line>
-              <![CDATA[Test case status: fail]]>
-            </line>
-          </reporter-output>
-        </test-method> <!-- addVacancy -->
-        <test-method is-config="true" signature="configAftermethod()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:16 IST" name="configAftermethod" finished-at="2026-03-26T08:40:19 IST" duration-ms="2603" status="PASS">
-          <reporter-output>
-            <line>
-              <![CDATA[--Executing After Method--]]>
-            </line>
-          </reporter-output>
-        </test-method> <!-- configAftermethod -->
-        <test-method is-config="true" signature="configAfterClass()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:19 IST" name="configAfterClass" finished-at="2026-03-26T08:40:19 IST" duration-ms="435" status="PASS">
-          <reporter-output>
-            <line>
-              <![CDATA[--Executing After Class Method--]]>
-            </line>
-          </reporter-output>
-        </test-method> <!-- configAfterClass -->
-        <test-method is-config="true" signature="configAfterTest()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:19 IST" name="configAfterTest" finished-at="2026-03-26T08:40:19 IST" duration-ms="2" status="PASS">
-          <reporter-output>
-            <line>
-              <![CDATA[--Executing After Test Method--]]>
-            </line>
-          </reporter-output>
-        </test-method> <!-- configAfterTest -->
-        <test-method is-config="true" signature="aftersuite()[pri:0, instance:com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest@394a2528]" started-at="2026-03-26T08:40:20 IST" name="aftersuite" finished-at="2026-03-26T08:40:20 IST" duration-ms="1" status="PASS">
-          <reporter-output>
-            <line>
-              <![CDATA[--executing after suite--]]>
-            </line>
-          </reporter-output>
-        </test-method> <!-- aftersuite -->
-      </class> <!-- com.orangehrm.seleniumuiframework.recruitment.CreateVacancyTest -->
+        </test-method> <!-- logOut -->
+      </class> <!-- com.orangehrm.seleniumuiframework.recruitment.VacancyTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

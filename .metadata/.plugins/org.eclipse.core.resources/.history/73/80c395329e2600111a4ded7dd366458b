@@ -1,9 +1,0 @@
-package com.orangehrm.seleniumuiframework.generic_utility;
-
-public class FileUtility {
-	public String getPropertyKeyvalue(String key) {
-		return key;
-
-	}
-
-}

@@ -8,4 +8,10 @@
 			<item value=""/>
 		</list>
 	</section>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="false"/>
+		<list key="findhistory">
+			<item value="[style=&apos;align-items: center; justify-content: center; z-index: 2; border-color: rgb(214, 214, 214); height: 44px; width: 44px; border-radius: 12px; border-width: 1px;&apos;]"/>
+		</list>
+	</section>
 </section>

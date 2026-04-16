@@ -35,7 +35,13 @@ public class ListenersImplementation implements ITestListener {
 		Object obj=result.getInstance();
 		BaseClass bsc=(BaseClass)obj;
 		WebDriver driver=bsc.driver;
-		su.captureScreenShot(driver, result.getMethod().getMethodName());
+		try {
+		String path=su.captureScreenShot(driver, result.getMethod().getMethodName());
+		test.get().addScreenCaptureFromPath(path);
+		}catch (Exception e) {
+			e.printStackTrace();
+		}
+		extent.flush();
 	}
 
 	@Override

@@ -1,5 +1,0 @@
-package com.orangehrm.seleniumuiframework.generic_utility;
-
-public class WebDriverUtility {
-
-}

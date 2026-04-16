@@ -2,6 +2,11 @@
 <section name="Workbench">
 	<section name="MavenProjectWizardLocationPage">
 		<list key="location">
+			<item value="D:\CAP SELENIUM\ixigo\src\test\java\testRunner\RunnerIo.java"/>
+			<item value="D:\CAP SELENIUM\Sprint_Ixigo_Team8\src\test\java\featureFile\Flightmodule.feature"/>
+			<item value="D:\CAP SELENIUM\com.capgemini.sprint.ixigo\src\test\java\featureFile\Flights.feature"/>
+			<item value="D:\CAP SELENIUM\com.capgemini.seleniumtraing_Cucumber\src\test\java\stepdefinition\Hook.java"/>
+			<item value="D:\CAP SELENIUM\SeleniumUIFramework.campagins\src\main\java\com\campagins\seleniumUIframework\object_repository\CreateCampaginPage.java"/>
 			<item value="D:\CAP SELENIUM\SeleniumUIFramework.OrangeHrm\src\test\java\Demo\LoginUsingXmlOR.java"/>
 			<item value="D:\CAP SELENIUM\SeleniumTestNG\src\test\java\Practice\TestPractice.java"/>
 			<item value="D:\CAP SELENIUM\SeleniumJavScriptExecutor\src\test\java\WindowScrolling\Actionclass.java"/>
@@ -52,6 +57,14 @@
 	</section>
 	<section name="MavenProjectWizardArtifactPage">
 		<list key="groupId">
+			<item value="Sprint_Project"/>
+			<item value="team8"/>
+			<item value="ixigo"/>
+			<item value="Sprint_Ixigo_Team8"/>
+			<item value="com.capgemini.sprint.ixigo"/>
+			<item value="com.capgemini.seleniumUIFramework.TripAdvisor"/>
+			<item value="com.capgemini.seleniumtraining.cucumber"/>
+			<item value="com.capgemini.seleniumtraining"/>
 			<item value="com.capgemini.seleniumUiFrameWork"/>
 			<item value="com.capgemini.griddemo"/>
 			<item value="com.capgemini.seleniumuiframework"/>
@@ -65,21 +78,21 @@
 			<item value="Locator"/>
 		</list>
 		<list key="artifactId">
+			<item value="Sprint_Project"/>
+			<item value="team8"/>
+			<item value="ixigo"/>
+			<item value="Sprint_Ixigo_Team8"/>
+			<item value="com.capgemini.sprint.ixigo"/>
+			<item value="sprint.ixigo"/>
+			<item value="SeleniumUiFrameWork.TripAdvisor"/>
+			<item value="com.capgemini.seleniumtraing_Cucumber"/>
+			<item value="SeleniumUIFramework.campagins"/>
 			<item value="SeleniumNavigationApi"/>
 			<item value="SeleniumGrid"/>
 			<item value="SeleniumUIFramework.OrangeHrm"/>
 			<item value="SeleniumTestNG"/>
 			<item value="SeleniumJavScriptExecutor"/>
 			<item value="SeleniumSynchronization"/>
-			<item value="practice"/>
-			<item value="SeleniumPopUps"/>
-			<item value="SeleniumSelectClass"/>
-			<item value="SeleniumIntegrationApI"/>
-			<item value="SeleniumWebElementApi"/>
-			<item value="SeleniumWebDriver"/>
-			<item value="SeleniumLocator"/>
-			<item value="com.capgemini"/>
-			<item value="seleniumTraining"/>
 		</list>
 		<list key="projectNameTemplate">
 			<item value="[artifactId]"/>

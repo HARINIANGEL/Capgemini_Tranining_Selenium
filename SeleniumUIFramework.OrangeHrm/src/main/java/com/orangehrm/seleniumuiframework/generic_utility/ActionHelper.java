@@ -13,8 +13,8 @@ public class ActionHelper {
 
 	public ActionHelper(WebDriver driver) {
 		this.driver = driver;
-		this.act=new Actions(driver);
-		
+		this.act = new Actions(driver);
+
 	}
 
 	// MoveToElement and Click
@@ -30,7 +30,7 @@ public class ActionHelper {
 		act.keyDown(Keys.ENTER).keyUp(Keys.DOWN).perform();
 	}
 
-	public void scrollDownAutoSuggestions(WebElement element,String text, long timeInSec, int downArrowIndex) {
+	public void scrollDownAutoSuggestions(WebElement element, String text, long timeInSec, int downArrowIndex) {
 		act.sendKeys(element, text).pause(Duration.ofSeconds(timeInSec)).perform();
 		for (int i = 0; i < downArrowIndex; i++) {
 			act.keyDown(Keys.DOWN).keyUp(Keys.DOWN).perform();

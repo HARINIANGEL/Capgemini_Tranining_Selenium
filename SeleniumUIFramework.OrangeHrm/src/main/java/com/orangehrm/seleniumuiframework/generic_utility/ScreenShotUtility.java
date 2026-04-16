@@ -13,7 +13,7 @@ import org.openqa.selenium.WebElement;
 
 public class ScreenShotUtility {
 
-    //capture the webpage
+    //capture the web page
 	public String captureScreenShot(WebDriver driver, String testName) {
 		// creating a Method for time-stamp
 		String timestamp = new SimpleDateFormat("yyyy-MM-dd[hh-mm-ss]").format(new Date());
@@ -31,7 +31,7 @@ public class ScreenShotUtility {
 		return path;
 	}
 	
-	//capture the webelement
+	//capture the web element
 	public String captureScreenShot(WebElement element, String elementName) {
 		// creating a Method for time-stamp
 		String timestamp = new SimpleDateFormat("yyyy-MM-dd[hh-mm-ss]").format(new Date());
